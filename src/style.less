@@ -1,0 +1,125 @@
+/**
+ * ============================================================
+ * 全局样式（Less）
+ * ============================================================
+ * 定义 CSS 变量、浅色/深色主题、全局重置、滚动条样式
+ */
+
+// ===================== 全局重置 =====================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// ===================== CSS 变量 — 浅色主题（默认） =====================
+
+:root {
+  // 主色调
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+
+  // 背景色
+  --main-bg: #ffffff;
+  --sidebar-bg: #f8f9fb;
+  --hover-bg: #f2f3f7;
+  --active-bg: #e8e9f0;
+  --input-bg: #f2f3f7;
+  --border-color: #e5e7eb;
+
+  // 文字颜色
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+
+  // 消息区背景
+  --msg-user-bg: #ffffff;
+  --msg-ai-bg: #f8f9fb;
+  --inline-code-bg: #e5e7eb;
+
+  // 全局字体
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background: var(--main-bg);
+}
+
+// ===================== CSS 变量 — 深色主题 =====================
+
+[data-theme='dark'] {
+  --accent-color: #818cf8;
+  --accent-hover: #6366f1;
+
+  --main-bg: #111318;
+  --sidebar-bg: #15171d;
+  --hover-bg: #1e2030;
+  --active-bg: #25283a;
+  --input-bg: #1e2030;
+  --border-color: #2a2d3a;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #6b7280;
+
+  --msg-user-bg: #111318;
+  --msg-ai-bg: #15171d;
+  --inline-code-bg: #2a2d3a;
+
+  // 深色主题下的 highlight.js 与代码块背景修正
+  .hljs {
+    background: #1e1e2e !important;
+  }
+
+  .code-block-wrapper {
+    background: #1e1e2e !important;
+  }
+}
+
+// ===================== 页面基础 =====================
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+// ===================== 自定义滚动条 =====================
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
